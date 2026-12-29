@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag Quest</title>
+<meta name="claude:search" content="An interactive learning game that teaches HTML, CSS and Tailwind CSS from zero. Players travel an illustrated map of three worlds, click tags and properties to see them run in a live preview, then write each one themselves with live checking, take quizzes, build challenges and play arcade rounds for XP and badges. It ends with a multi-step final project. Also works as a searchable tag, property and class reference and a code playground, similar to a coding course.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#map"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#divvy"/></svg>Tag Quest</a>
+  <nav aria-label="Main"><a href="#map">Map</a><a href="#library">Library</a><a href="#playground">Playground</a><a href="#arcade">Arcade</a><a href="#project">Project</a><a href="#progress">Progress</a></nav>
+  <div class="hud"><span id="level"></span><span class="bar" role="img" id="xpbar"><i></i></span><button id="sound" type="button"></button></div>
+</header>
+
+<div id="page"></div>
+
+<main id="work" hidden>
+  <div id="head"></div>
+  <div class="cols">
+    <section class="left">
+      <div id="ctx"></div>
+      <div class="ed" id="ed">
+        <div class="tools"><b>Code</b><span></span>
+          <label id="twlab"><input type="checkbox" id="twon"> Tailwind</label>
+          <button type="button" id="typeit">Type it for me</button><button type="button" id="reset">Reset</button><button type="button" id="copy">Copy</button></div>
+        <div class="code"><pre aria-hidden="true" id="hl"></pre><textarea id="src" aria-label="Code editor" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea></div>
+      </div>
+      <div id="below"></div>
+    </section>
+    <section class="right" id="right">
+      <div class="tools"><b id="tab">Preview</b><span></span>
+        <div class="seg" id="sizes" role="group" aria-label="Preview size"><button type="button" data-w="0" aria-pressed="true">Fit</button><button type="button" data-w="375">Phone</button><button type="button" data-w="768">Tablet</button><button type="button" data-w="1280">Computer</button></div>
+        <button type="button" id="inspect" aria-pressed="false">Inspect</button><button type="button" id="replay">Replay</button></div>
+      <div class="stage" id="stage"><iframe id="frame" title="Live preview" sandbox="allow-scripts allow-forms"></iframe></div>
+      <div id="info" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+<div id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a4d"/><stop offset="1" stop-color="#ee4f2b"/></linearGradient>
+  <symbol id="divvy" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="94" rx="30" ry="5" fill="#23152b" opacity=".25"/>
+    <path d="M36 78v13M64 78v13" stroke="#23152b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M15 42 4 55l11 13M85 42l11 13-11 13" fill="none" stroke="#23152b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="21" y="18" width="58" height="64" rx="15" fill="url(#skin)"/>
+    <path d="M79 40v27a15 15 0 0 1-15 15H36a15 15 0 0 1-14-10c30 6 50-6 57-32z" fill="#c93a1c" opacity=".55"/>
+    <path d="M28 34c0-7 4-10 10-10" fill="none" stroke="#ffd9b0" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="40" cy="46" rx="8" ry="10" fill="#fff"/><ellipse cx="61" cy="46" rx="8" ry="10" fill="#fff"/>
+    <circle cx="42" cy="48" r="4.5" fill="#23152b"/><circle cx="63" cy="48" r="4.5" fill="#23152b"/>
+    <path d="M41 63c5 8 14 8 19 0z" fill="#23152b"/>
+    <path d="M50 18c0-9 5-12 11-12" fill="none" stroke="#23152b" stroke-width="4" stroke-linecap="round"/><circle cx="63" cy="6" r="5" fill="#ffd93b"/>
+  </symbol>
+</defs></svg>
+
+<script src="html.js"></script>
+<script src="css.js"></script>
+<script src="tw.js"></script>
+<script src="tailwind-engine.js"></script>
+<script src="reference.js"></script>
+<script src="why.js"></script>
+<script src="project.js"></script>
+<script src="drill.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
